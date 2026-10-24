@@ -7,7 +7,7 @@ COPY src/ ./
 RUN npm run build
 
 # ===== 第2段階: 本番で動かすイメージ =====
-FROM php:8.3-fpm-alpine
+FROM php:8.3.36-fpm-alpine
 
 # nginxと、MySQLにつなぐためのPHP拡張を入れる
 RUN apk add --no-cache nginx unzip
@@ -30,6 +30,9 @@ RUN chown -R www-data:www-data storage bootstrap/cache
 # ステップ1・2で作ったファイルを置く
 COPY docker/render/nginx.conf /etc/nginx/http.d/default.conf
 COPY docker/render/start.sh /start.sh
+
+# PHPの設定（バージョンを隠す・時刻の基準）を置く
+COPY docker/render/php.ini /usr/local/etc/php/conf.d/zz-custom.ini
 
 # AivenのCA証明書を置く（本番のDBと暗号化してつなぐときに使う）
 COPY docker/render/aiven-ca.pem /etc/ssl/aiven-ca.pem
