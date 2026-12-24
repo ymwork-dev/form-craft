@@ -99,7 +99,7 @@ docker compose exec -u 1000 php php artisan migrate --seed
 ### デモ用ログイン
 
 ログイン画面の「デモ用アカウントでログイン」ボタンから、会員登録なしで管理画面を試せます。
-（デモアカウント: `demo@example.com` — メールアドレスは `app/Models/User.php` の `DEMO_EMAIL` 定数で管理）
+（デモアカウント: `demo@example.com`、パスワード: `demo1234` — メールアドレスは `app/Models/User.php` の `DEMO_EMAIL` 定数で管理）
 
 ### デモ環境の定期リセット
 
